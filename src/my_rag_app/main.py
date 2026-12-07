@@ -25,7 +25,6 @@ def load_pdf(file_path: str) -> str:
 
 def split_text(text: str, chunk_size: int = 800, overlap: int = 150) -> list[str]:
     step = chunk_size - overlap
-    # stop before a tail that would sit entirely inside the previous chunk's overlap
     starts = range(0, max(len(text) - overlap, 1), step)
     return [c for i in starts if (c := text[i : i + chunk_size]).strip()]
 
@@ -77,10 +76,8 @@ def ask_rag(query: str, chunks: list[str], vectors: list[np.ndarray]) -> RagAnsw
 
 def main() -> None:
     raw_text = load_pdf("data/handbook.pdf")
-    print(f"อ่าน PDF ได้ {len(raw_text)} ตัวอักษร")
 
     chunks = split_text(raw_text)
-    print(f"ตัดได้ {len(chunks)} chunks")
 
     vectors = embed_texts(chunks)
 
