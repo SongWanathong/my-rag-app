@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from my-rag-app!")
+from my_rag_app.main import main
+
+__all__ = ["main"]
